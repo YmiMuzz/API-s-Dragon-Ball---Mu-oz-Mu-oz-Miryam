@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>VUE</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/estilos.css" />
+</head>
+
+<body>
+
+<header class="bg-info text-center text-white p-3">
+    <span class="h2">VUE</span>
+</header>
+
+<section class="container-fluid text-center" id="contenedor">
+    <div class="row">
+
+        <h2 class="col-12 mt-3">VUE API Personajes</h2>
+
+        <div class="col-12 bg-secondary p-3 mb-3">
+            <h4>Filtrar por raza</h4>
+            <button 
+                class="btn btn-info m-1"
+                v-for="raza in razasUnicas"
+                :key="raza"
+                @click="filtrarPorCategoria(raza)">
+                {{raza}}
+            </button>
+
+            <button 
+                class="btn btn-dark m-1"
+                @click="filtrarPorCategoria('')">
+                Mostrar todos
+            </button>
+        </div>
+
+        <div 
+            class="card col-md-3 m-3 p-2"
+            v-for="personaje in personajesFiltrados"
+            :key="personaje.id">
+
+            <img 
+                class="card-img-top"
+                :src="personaje.image"
+                :title="personaje.name"
+                alt="">
+
+            <div class="card-body">
+                <h5 class="card-title">{{ personaje.name }}</h5>
+                <p class="card-text">Ki: {{ personaje.ki }}</p>
+                <p class="card-text">Raza: {{ personaje.race }}</p>
+
+                <button 
+                    class="btn btn-info"
+                    @click="mostrarDetalle(personaje)">
+                    Ver más...
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="bg-dark text-center text-white p-3 mt-4">
+        <span class="h2">Frameworks</span>
+    </div>
+</section>
+
+<script src="js/vue3.js"></script>
+<script src="js/axios.min.js"></script>
+<script src="js/funciones.js"></script>
+
+</body>
+</html>
